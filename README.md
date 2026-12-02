@@ -15,13 +15,13 @@ Nothing is installed and no personal data is collected. The only thing stored is
 ## Screenshots
 
 ### The fake installation
-![Fake installation](screenshots/01-fake-install.png)
+![Fake installation](images/01-fake-install.png)
 
 ### The reveal
-![Reveal screen](screenshots/02-reveal.png)
+![Reveal screen](images/02-reveal.png)
 
 ### How the message was sent
-![Chat message](screenshots/07-chat-message.png)
+![Chat message](images/07-chat-message.png)
 
 ## How it works
 
@@ -29,7 +29,7 @@ The page is plain HTML, CSS and JavaScript hosted on GitHub Pages. A Firebase Re
 
 ### The counter
 
-![Firebase counter](screenshots/03-firebase-count.png)
+![Firebase counter](images/03-firebase-count.png)
 
 ### Security rules
 
@@ -46,15 +46,15 @@ The rules only accept a new value that is exactly one higher than the current on
 }
 ```
 
-![Firebase rules](screenshots/04-firebase-rules.png)
+![Firebase rules](images/04-firebase-rules.png)
 
 ### Deployment
 
 The project is published with GitHub Pages from the main branch.
 
-![GitHub Pages](screenshots/05-github-pages.png)
+![GitHub Pages](images/05-github-pages.png)
 
-![Repository structure](screenshots/06-repo-structure.png)
+![Repository structure](images/06-repo-structure.png)
 
 ## Built with
 
