@@ -4,6 +4,14 @@ A harmless project built out of curiosity to see how fast a believable sentence 
 
 **Result: 46 people opened it in 4 hours.**
 
+## Try it yourself
+
+Curious about what my friends saw? It is only a prank and completely harmless. Nothing is installed and no personal data is collected.
+
+[Open the live project](https://alisonbrathwaite.github.io/Mira-lo-que-Chat-GPT-sabe-de-ti/)
+
+The counter is anonymous and keeps growing with every visitor, so the number you see may be higher than the original result.
+
 ## What it does
 
 1. The visitor opens the link and sees a fake installation with a progress bar and alarming status messages.
