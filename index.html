@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loading...</title>
+<style>
+:root{--bg:#f4f6f8;--fg:#14202b;--card:#fff;--accent:#d93025;--muted:#5b6b79;--bar:#e3e8ec}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--card:#161b22;--accent:#ff5c4d;--muted:#8b98a5;--bar:#2a313a}}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;align-items:center;justify-content:center;padding:20px}
+.card{background:var(--card);max-width:440px;width:100%;border-radius:16px;padding:28px 24px;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.15)}
+h1{font-size:1.5rem;margin:0 0 12px;color:var(--accent)}
+p{line-height:1.5;margin:10px 0}
+.muted{color:var(--muted);font-size:.95rem}
+.bar{height:12px;background:var(--bar);border-radius:6px;overflow:hidden;margin:18px 0 8px}
+.fill{height:100%;width:0;background:var(--accent)}
+.hidden{display:none}
+ul{text-align:left;margin:14px auto;padding-left:20px;line-height:1.6}
+.emoji{font-size:3rem}
+.count{font-size:1.1rem;font-weight:700;margin-top:16px}
+</style>
+</head>
+<body>
+<div class="card" id="scan">
+  <div class="emoji">⚠️</div>
+  <h1 id="status">Installing virus...</h1>
+  <div class="bar"><div class="fill" id="fill"></div></div>
+  <p class="muted" id="pct">0%</p>
+</div>
+
+<div class="card hidden" id="reveal">
+  <div class="emoji">😏</div>
+  <h1>You shouldn’t be opening links like that.</h1>
+  <p>What would you have done if this were a real virus?</p>
+  <p class="muted">¿Qué habrías hecho si esto hubiera sido un virus de verdad?</p>
+  <ul>
+    <li>Check who sent it before you click.</li>
+    <li>Hover over the link and read the real address.</li>
+    <li>If it feels urgent or too good to be true, it’s probably a trap.</li>
+    <li>When in doubt, ask the sender through another channel.</li>
+  </ul>
+  <p class="count" id="count"></p>
+  <p class="muted">This page did nothing to your device. Nothing was installed and no personal data was collected.</p>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+var DB_URL = "TU_URL_DE_FIREBASE";
+var victimNumber = null;
+
+function loadCounter() {
+  try {
+    firebase.initializeApp({ databaseURL: DB_URL });
+    var ref = firebase.database().ref("victims");
+    var saved = null;
+    try { saved = localStorage.getItem("victimNumber"); } catch (e) {}
+    if (saved) { victimNumber = saved; return; }
+    ref.transaction(function (n) { return (n || 0) + 1; }).then(function (r) {
+      victimNumber = r.snapshot.val();
+      try { localStorage.setItem("victimNumber", victimNumber); } catch (e) {}
+    }).catch(function () {});
+  } catch (e) {}
+}
+loadCounter();
+
+var fill = document.getElementById("fill");
+var pct = document.getElementById("pct");
+var status = document.getElementById("status");
+var p = 0;
+var timer = setInterval(function () {
+  p += Math.random() * 6 + 1;
+  if (p >= 100) {
+    p = 100;
+    clearInterval(timer);
+    setTimeout(function () {
+      if (victimNumber) {
+        document.getElementById("count").textContent = "You are victim number " + victimNumber + ".";
+      }
+      document.getElementById("scan").classList.add("hidden");
+      document.getElementById("reveal").classList.remove("hidden");
+      document.title = "Gotcha!";
+    }, 900);
+  }
+  fill.style.width = p + "%";
+  pct.textContent = Math.floor(p) + "%";
+  if (p > 60) status.textContent = "Stealing passwords...";
+  if (p > 90) status.textContent = "Just kidding... almost.";
+}, 120);
+</script>
+</body>
+</html>
