@@ -21,7 +21,7 @@ Nothing is installed and no personal data is collected. The only thing stored is
 ![Reveal screen](images/02-reveal.png)
 
 ### How the message was sent
-![Chat message](images/07-chat-message.png)
+![Chat message](images/07-chat-message.jpeg)
 
 ## How it works
 
